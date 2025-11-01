@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>View Cart || Empowering the Nation</title>
+  <link rel="stylesheet" href="css_assets/script.css">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <!-- HEADER & NAVIGATION -->
+  <header>
+    <nav class="navbar">
+      <div class="navbar-logo">
+        <a href="addtocart.html">
+          <img src="_images/image (1).png" alt="Empowering the Nations Logo">
+        </a>
+      </div>
+
+      <ul class="navbar-links">
+         <li><a href="homepage.html" class="active">Home</a></li>
+         <li><a href="aboutus.html" class="active">About Us</a></li>
+         <li><a href="contactus.html" class="active">Contact Us</a></li>
+         <li><a href="Ourcourses.html" class="active">Our Courses</a></li>
+         <li><a href="viewcart.html" class="active">View Cart</a></li>
+         <li><a href="addtocart.html" class="active">Add to cart</a></li>
+      </ul>
+      
+      <button class="menu-toggle" aria-label="Toggle menu">&#9776;</button>
+    </nav>
+  </header>
+
+  <!-- HERO SECTION -->
+  <div class="video-background">
+    <video autoplay muted loop playsinline class="background-video" preload="auto">
+      <source src="_videos/6334253-uhd_4096_2160_25fps.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+    <div class="video-overlay">
+      <h1>Your Cart</h1>
+      <p>Review your selected courses before proceeding.</p>
+    </div>
+  </div>
+
+  <!-- CART SECTION -->
+  <section class="content">
+    <h2>Items in Your Cart</h2>
+    <table id="cartTable">
+      <thead>
+        <tr>
+          <th>Course</th>
+          <th>Price (R)</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Items will load here -->
+      </tbody>
+    </table>
+
+    <h3 id="subtotal">Subtotal: R0</h3>
+    <h3 id="discount">Discount: R0</h3>
+    <h3 id="total">Total: R0</h3>
+    <button onclick="clearCart()">Clear Cart</button>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2025 Empowering the Nation. All rights reserved.</p>
+    <p>Email: <a href="mailto:hello@empoweringthenation.com">hello@empoweringthenation.com</a> | Phone: +123-456-7890</p>
+    <p>"Empowering nations through innovation and progress..."</p>
+  </footer>
+
+  <!-- JAVASCRIPT CART LOGIC -->
+  <script>
+    function loadCart() {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      let tbody = document.querySelector("#cartTable tbody");
+      tbody.innerHTML = "";
+
+      let subtotal = 0;
+
+      cart.forEach((item, index) => {
+        let row = document.createElement("tr");
+
+        let nameCell = document.createElement("td");
+        nameCell.textContent = item.name;
+
+        let priceCell = document.createElement("td");
+        priceCell.textContent = item.price;
+
+        let actionCell = document.createElement("td");
+        let removeBtn = document.createElement("button");
+        removeBtn.textContent = "Remove";
+        removeBtn.onclick = () => removeFromCart(index);
+        actionCell.appendChild(removeBtn);
+
+        row.appendChild(nameCell);
+        row.appendChild(priceCell);
+        row.appendChild(actionCell);
+
+        tbody.appendChild(row);
+
+        subtotal += item.price;
+      });
+
+      // Apply discount based on number of courses
+      let discountRate = 0;
+      if (cart.length === 2) {
+        discountRate = 0.05; // 5%
+      } else if (cart.length === 3) {
+        discountRate = 0.10; // 10%
+      } else if (cart.length > 3) {
+        discountRate = 0.15; // 15%
+      }
+
+      let discountAmount = subtotal * discountRate;
+      let total = subtotal - discountAmount;
+
+      document.getElementById("subtotal").textContent = "Subtotal: R" + subtotal.toFixed(2);
+      document.getElementById("discount").textContent = "Discount: R" + discountAmount.toFixed(2);
+      document.getElementById("total").textContent = "Total: R" + total.toFixed(2);
+    }
+
+    function removeFromCart(index) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.splice(index, 1);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      loadCart();
+    }
+
+    function clearCart() {
+      localStorage.removeItem("cart");
+      loadCart();
+    }
+
+    // Load cart on page load
+    window.onload = loadCart;
+  </script>
+
+  <!-- CUSTOM CURSOR -->
+  <div class="cursor"></div>
+
+  <!-- CODE ATTRIBUTION -->
+  <!-- TITLE: Responsive Navigation Bar Tutorial -->
+  <!-- AUTHOR: Coding2GO on YouTube -->
+  <!-- DATE: Accessed on 19 September 2025 -->
+  <!-- VERSION: Video posted on 4 June 2023 -->
+  <!-- AVAILABLE: https://www.youtube.com/watch?v=U8smiWQ8Seg -->
+
+  <!-- CODE ATTRIBUTION -->
+  <!-- TITLE: Creating a Custom Cursor for Your Website -->
+  <!-- AUTHOR: Bridget Amana -->
+  <!-- DATE: Accessed on 19 September 2025 -->
+  <!-- VERSION: N/A -->
+  <!-- AVAILABLE: https://dev.to/bridget_amana/creating-a-custom-cursor-for-your-website-2jpo -->
+
+</body>
+</html>
